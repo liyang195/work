@@ -1,0 +1,374 @@
+ /* ---------------------------------------------------------
+     1. 顶部导航
+     --------------------------------------------------------- */
+     header {
+        position: sticky; top: 0; z-index: 50;
+        background: rgba(11, 42, 74, 0.92);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .nav {
+        display: flex; align-items: center; justify-content: space-between;
+        height: 62px;
+      }
+      .logo {
+        display: flex; align-items: center; gap: 9px;
+        color: #fff; font-weight: 800; font-size: 16px; letter-spacing: 0.02em;
+      }
+      /* 纯 CSS 画的"车轮"标志 */
+      .logo-mark {
+        width: 26px; height: 26px; border-radius: 50%;
+        border: 3px solid var(--orange);
+        position: relative;
+      }
+      .logo-mark::after {
+        content: ""; position: absolute; inset: 5px;
+        border-radius: 50%; background: var(--orange); opacity: 0.65;
+      }
+      nav ul { display: flex; gap: 26px; list-style: none; }
+      nav a {
+        color: rgba(255, 255, 255, 0.82); text-decoration: none;
+        font-size: 14px; padding: 4px 0; border-bottom: 2px solid transparent;
+        transition: color 0.2s, border-color 0.2s;
+      }
+      nav a:hover { color: #fff; border-color: var(--orange); }      
+:root {
+    --navy: #0b2a4a;
+    --orange: #ff6b1a;
+    --ink: #f7f9fc;
+    --bg: #ffffff;
+    --bg-light: #f4f7fa;
+    --gray: #667485;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--ink);
+    background-color: var(--bg);
+    line-height: 1.65;
+}
+a {
+    text-decoration: none;
+}
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+.section {
+    padding: 70px 0;
+}
+.bg-light {
+    background-color: var(--bg-light);
+}
+.section-title {
+    font-size: 2rem;
+    color: var(--navy);
+    text-align: center;
+    margin-bottom: 40px;
+    font-weight: 600;
+}
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+/* Hero */
+.hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    overflow: hidden;
+}
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('IMG_HERO');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 1;
+}
+.hero-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: rgba(15, 43, 72, 0.75);
+}
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 0 24px;
+}
+.hero-content h1 {
+    font-size: 3.2rem;
+    margin-bottom: 16px;
+}
+.hero-sub {
+    font-size: 1.25rem;
+    margin-bottom: 36px;
+    opacity: 0.92;
+}
+.hero-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.btn {
+    padding: 12px 28px;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: 0.25s ease;
+}
+.btn.primary {
+    background-color: var(--orange);
+    color: #eeedf1;
+}
+.btn.primary:hover {
+    background-color: #1f64aa;
+}
+.btn.outline {
+    border: 1px solid #fff;
+    color: #fff;
+}
+.btn.outline:hover {
+    background-color: rgba(255,255,255,0.15);
+}
+/* 关于我 */
+.about-content {
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+    color: var(--gray);
+    text-align: center;
+}
+/* 课程卡片 */
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+.course-card {
+    background: #fff;
+    padding: 32px 24px;
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(15,43,72,0.08);
+}
+.course-card h3 {
+    color: var(--navy);
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+}
+.course-card p {
+    color: var(--gray);
+}
+/* 统计 */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    text-align: center;
+}
+.stat-item {
+    padding: 24px;
+}
+/* 统计卡片配图 */
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.stat-media {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 18px;
+    background: var(--bg-light);
+    box-shadow: 0 8px 22px rgba(15, 43, 72, 0.12);
+}
+.stat-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+.stat-item:hover .stat-media img {
+    transform: scale(1.05);
+}
+.stat-number {
+    font-size: 3.2rem;
+    font-weight: 700;
+    color: var(--orange);
+    margin-bottom: 8px;
+}
+.stat-label {
+    color: var(--gray);
+    font-size: 1.05rem;
+}
+/* 联系 */
+.contact-content {
+    text-align: center;
+    font-size: 1.1rem;
+    color: var(--gray);
+}
+.contact-content p {
+    margin-bottom: 10px;
+}
+footer {
+    background-color: var(--navy);
+    color: #f3eeee;
+    padding: 24px 0;
+    text-align: center;
+    font-size: 0.95rem;
+    opacity: 0.85;
+}
+@media (max-width: 760px) {
+    .hero-content h1 {
+        font-size: 2.2rem;
+    }
+    .course-grid,
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    .section-title {
+        font-size: 1.6rem;
+    }
+    .hero {
+        height: auto;
+        min-height: 100vh;
+        padding: 80px 0;
+    }
+}
+/* ---------------------------------------------------------
+   返回顶部按钮（默认藏着，往下滚 400px 才出现）
+   说明：CSS 只负责"长什么样"，什么时候出现由 JS 决定（加 .show 类名）
+   --------------------------------------------------------- */
+   .to-top {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    width: 46px;
+    height: 46px;
+    border: 0;
+    border-radius: 50%;
+    font-size: 20px;
+    line-height: 1;
+    color: #fff;
+    background: var(--navy);
+    cursor: pointer;
+    z-index: 60;
+    box-shadow: 0 10px 24px rgba(11, 42, 74, 0.35);
+    /* 默认隐藏：透明 + 不可点 + 稍微下沉 */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+  }
+  .to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  .to-top:hover { background: var(--orange); }
+/* 交换配图：把 URL 换成你选的图片 ID（两处都要换） */
+.hero {
+    background-image:
+      linear-gradient(160deg, rgba(11,42,74,.82), rgba(11,42,74,.55)),
+      url('https://images.pexels.com/photos/18048834/pexels-photo-18048834.jpeg?auto=compress&cs=tinysrgb&w=1600') !important;
+    background-size: cover !important;
+    background-position: center !important;
+  }
+
+/* ---------------------------------------------------------
+   板块背景照片：关于我 / 主讲课程 / 教学科研数据
+   --------------------------------------------------------- */
+#about,
+#courses,
+#stats {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+#about {
+  background-image: url('images/bg-about.jpg');
+  background-position: center 45%;
+}
+#courses {
+  background-image: url('images/bg-courses.jpg');
+  background-position: center 60%;
+}
+#stats {
+  background-image: url('images/bg-stats.jpg');
+  background-position: center 55%;
+}
+/* 深色遮罩，保证白字可读 */
+#about::before,
+#courses::before,
+#stats::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11, 42, 74, 0.86), rgba(11, 42, 74, 0.74));
+  z-index: 0;
+}
+/* 黄昏天际线本身偏暗，遮罩轻一些，让照片透出来 */
+#courses::before {
+  background: linear-gradient(180deg, rgba(11, 42, 74, 0.55), rgba(11, 42, 74, 0.62));
+}
+#about .container,
+#courses .container,
+#stats .container {
+  position: relative;
+  z-index: 1;
+}
+/* 背景上的文字改为浅色 */
+#about .section-title,
+#courses .section-title,
+#stats .section-title {
+  color: #fff;
+}
+#about .about-content {
+  color: rgba(255, 255, 255, 0.9);
+}
+#stats .stat-label {
+  color: rgba(255, 255, 255, 0.82);
+}
+#stats .stat-number {
+  color: #ff8a4c;
+}
+/* 统计卡片垫一层浅色底，避免和照片背景糊在一起 */
+#stats .stat-item {
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+#stats .stat-label {
+  color: var(--gray);
+}
+#stats .stat-number {
+  color: var(--orange);
+}
+@media (max-width: 760px) {
+  #about,
+  #courses,
+  #stats {
+    background-attachment: scroll;
+  }
+}
